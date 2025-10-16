@@ -1,0 +1,48 @@
+package ejercicioExamen;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class LanzadorNumeros {
+
+	public static void main(String[]args) throws InterruptedException {
+		
+		Scanner teclado = new Scanner(System.in);
+		String clase = "ejercicioExamen.ComprobadorMultiplos5";
+		int num1 = 3, num2 = 7, num3 = 5;
+		
+		ArrayList<Integer> numeros = new ArrayList<>();
+		numeros.add(num1);
+		numeros.add(num2);
+		numeros.add(num3);
+
+		
+		try {
+			for(int i = 0; i < numeros.size(); i++) {
+			ProcessBuilder pb = new ProcessBuilder("java", "-cp", "bin", clase, numeros.get(i).toString());
+			pb.redirectErrorStream(true);
+			Process proceso = pb.start();
+			
+			try(BufferedReader br = new BufferedReader(new InputStreamReader(proceso.getInputStream()))) {
+				String linea;
+				while ((linea = br.readLine()) != null) {
+					
+                    System.out.println(numeros.get(i) + " es primo de 5: " + linea);
+					
+						
+					}
+                }
+			
+			proceso.waitFor();
+			}
+			
+		} catch(IOException ioe) {
+			System.out.println(ioe.getMessage());
+		}
+		
+		
+	}
+}

@@ -1,0 +1,2 @@
+Número de alumnos leídos: 0
+No se introdujeron alumnos válidos.

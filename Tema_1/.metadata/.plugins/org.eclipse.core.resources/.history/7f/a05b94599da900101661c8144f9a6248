@@ -1,0 +1,19 @@
+package tarea1;
+
+import java.util.Scanner;
+
+public class ComprobadorCadena {
+
+	public static void main(String[]args) {
+		
+		Scanner teclado = new Scanner(System.in);
+		
+		String nombre;
+		int edad;
+		
+		do {
+			System.out.println("Dime el nombre del alumno: ");
+			nombre = teclado.nextLine();
+		} while(nombre!="*");
+	}
+}

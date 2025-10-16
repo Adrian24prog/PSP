@@ -1,0 +1,71 @@
+package ejercicioExamen;
+
+import java.io.*;
+import java.util.ArrayList;
+
+public class LanzadorNumeros {
+
+    public static void main(String[] args) throws InterruptedException {
+
+        String clase1 = "ejercicioExamen.ComprobadorMultiplos5";
+        String clase2 = "ejercicioExamen.ImprimidorSiNo";
+
+        ArrayList<Integer> numeros = new ArrayList<>();
+        numeros.add(3);
+        numeros.add(7);
+        numeros.add(5);
+
+        try {
+            for (int i = 0; i < numeros.size(); i++) {
+
+                // === PROCESO 1: ComprobadorMultiplos5 ===
+                ProcessBuilder pb1 = new ProcessBuilder("java", "-cp", "bin", clase1);
+                pb1.redirectErrorStream(true);
+                Process p1 = pb1.start();
+
+                // Enviar número al proceso hijo
+                try (BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(p1.getOutputStream()))) {
+                    bw.write(String.valueOf(numeros.get(i)));
+                    bw.newLine();
+                    bw.flush();
+                }
+
+                // Leer respuesta ("SI" o "NO")
+                String respuesta = null;
+                try (BufferedReader br = new BufferedReader(new InputStreamReader(p1.getInputStream()))) {
+                    respuesta = br.readLine(); // solo una línea de salida
+                    System.out.println(numeros.get(i) + " → resultado del Comprobador: " + respuesta);
+                }
+
+                p1.waitFor();
+
+                // === PROCESO 2: ImprimidorSiNo ===
+                if (respuesta != null) {
+                    ProcessBuilder pb2 = new ProcessBuilder("java", "-cp", "bin", clase2);
+                    pb2.redirectErrorStream(true);
+                    Process p2 = pb2.start();
+
+                    // Pasar la respuesta al segundo proceso
+                    try (BufferedWriter bw2 = new BufferedWriter(new OutputStreamWriter(p2.getOutputStream()))) {
+                        bw2.write(respuesta);
+                        bw2.newLine();
+                        bw2.flush();
+                    }
+
+                    // Leer mensaje final
+                    try (BufferedReader br2 = new BufferedReader(new InputStreamReader(p2.getInputStream()))) {
+                        String linea;
+                        while ((linea = br2.readLine()) != null) {
+                            System.out.println(" → " + linea);
+                        }
+                    }
+
+                    p2.waitFor();
+                }
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}

@@ -1,0 +1,26 @@
+package ejercicioExamen;
+
+
+
+public class ComprobadorMultiplos5 {
+
+	public static void main(String[]args) {
+		
+		if (args.length == 0) {
+            
+            System.exit(1);
+        }
+		
+		int numeroRecibido = Integer.parseInt(args[0]);
+		
+		if (numeroRecibido % 5 == 0) {
+			System.out.println("SI");
+		} else {
+			System.out.println("NO");
+
+		}
+		
+		
+        
+	}
+}

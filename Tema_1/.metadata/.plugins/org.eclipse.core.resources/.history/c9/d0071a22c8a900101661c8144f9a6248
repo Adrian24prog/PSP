@@ -1,0 +1,8 @@
+package tarea2;
+
+public class GeneradorPalabras {
+
+	 public static void main(String[] args) {
+		 
+	 }
+}

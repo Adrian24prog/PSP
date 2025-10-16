@@ -1,0 +1,58 @@
+package tarea1;
+
+import java.io.File;
+import java.io.IOException;
+
+public class Lanzador {
+
+	public static void main(String[]args) {
+		
+		if (args.length == 0) {
+			System.out.println("Debes indicar al menos un fichero de entrada.");
+            return;
+		}
+		
+		String clase = "tarea1.ComprobadorCadena";
+		int ejecuciones = 0;
+		
+		
+		for (int i =0; i<args.length; i++) {
+            File ficheroEntrada = new File(args[i]);
+
+            if (!ficheroEntrada.exists()) {
+                System.out.println("El fichero " + args[i] + " no existe.");
+                continue;
+            }
+			try {
+			
+				
+				
+				ProcessBuilder pb = new ProcessBuilder("java", "-cp", "bin", clase);
+	            
+				String ficheroSalida = "S" +args[i];	
+				pb.redirectError(new File ("E" +args[i]));
+				pb.redirectInput(ficheroEntrada);
+				pb.redirectOutput(new File(ficheroSalida));
+				
+				Process proceso = pb.start();
+				proceso.waitFor();
+				
+				ejecuciones++;
+				
+				
+				
+			} catch (IOException ioe) {
+				System.out.println(ioe.getMessage());
+			} catch (InterruptedException ie) {
+				System.out.println(ie.getMessage());
+
+			}
+			
+			
+			
+		}
+		
+		System.out.println("\nEjecuciones realizadas: " + ejecuciones);
+        System.out.println("Fin de proceso.");
+	}
+}

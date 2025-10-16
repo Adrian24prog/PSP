@@ -1,0 +1,80 @@
+package tarea1;
+
+import java.util.Scanner;
+
+public class ComprobadorCadena {
+
+	public static void main(String[] args) {
+
+		
+		
+		Scanner teclado = new Scanner(System.in);
+
+		String nombre ="";
+		String nombreMayor = "";
+		String nombreMenor = "";
+		int edad = 0, cont = 0;
+		int edadMayor = Integer.MIN_VALUE;
+		int edadMenor = Integer.MAX_VALUE;
+
+		do {
+		    do {
+		        System.out.println("Dime el nombre del alumno: (* para terminar)");
+		        if (teclado.hasNextLine()) {
+		            nombre = teclado.nextLine();
+		        } else {
+		            break; // fin del fichero
+		        }
+
+		        if (nombre.isBlank()) {
+		            System.out.println("El nombre no puede estar vacío");
+		        }
+		    } while (nombre.isBlank());
+
+		    if (!teclado.hasNextLine() || nombre.equals("*")) {
+		        break;
+		    }
+
+		    do {
+		        System.out.print("Introduce la edad de " + nombre + ": ");
+		        if (teclado.hasNextLine()) {
+		            String entradaEdad = teclado.nextLine();
+		            try {
+		                edad = Integer.parseInt(entradaEdad);
+		            } catch (NumberFormatException nfe) {
+		                System.out.println("Tienes que introducir un numero");
+		                edad = -1;
+		            }
+		        } else {
+		            edad = -1; // fin de fichero
+		            break;
+		        }
+		    } while (edad < 1 || edad > 99);
+
+		    cont++;
+
+		    if (edad > edadMayor) {
+		        edadMayor = edad;
+		        nombreMayor = nombre;
+		    }
+
+		    if (edad < edadMenor) {
+		        edadMenor = edad;
+		        nombreMenor = nombre;
+		    }
+
+		} while (true);
+		
+		System.out.println("\n===== RESULTADOS =====");
+        System.out.println("Número de alumnos leídos: " + cont);
+        if (cont > 0) {
+            System.out.println("Alumno con mayor edad: " + nombreMayor + " (" + edadMayor + " años)");
+            System.out.println("Alumno con menor edad: " + nombreMenor + " (" + edadMenor + " años)");
+        } else {
+            System.out.println("No se introdujeron alumnos válidos.");
+        }
+
+      
+		
+	}
+}

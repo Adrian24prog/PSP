@@ -1,0 +1,77 @@
+package ejercicioExamen;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class LanzadorNumeros {
+
+	public static void main(String[]args) throws InterruptedException {
+		
+		Scanner teclado = new Scanner(System.in);
+		String clase = "ejercicioExamen.ComprobadorMultiplos5";
+		String clase2 = "ejercicioExamen.ImprimidoSiNo";
+		int num1 = 3, num2 = 7, num3 = 5;
+		
+		ArrayList<Integer> numeros = new ArrayList<>();
+		numeros.add(num1);
+		numeros.add(num2);
+		numeros.add(num3);
+
+		
+		try {
+			for(int i = 0; i < numeros.size(); i++) {
+			ProcessBuilder pb = new ProcessBuilder("java", "-cp", "bin", clase);
+			pb.redirectErrorStream(true);
+			Process proceso = pb.start();
+			
+			try (BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(proceso.getOutputStream()))) {
+				bw.write(String.valueOf(numeros.get(i)));
+				bw.newLine();
+				bw.flush();
+			}
+			
+			try(BufferedReader br = new BufferedReader(new InputStreamReader(proceso.getInputStream()))) {
+				String linea;
+				while ((linea = br.readLine()) != null) {
+					
+                    System.out.println(numeros.get(i) + " es primo de 5: " + linea);
+					
+						
+					}
+                }
+			
+			proceso.waitFor();
+			}
+			
+			ProcessBuilder pb2 = new ProcessBuilder("java", "-cp", "bin", clase2);
+			pb2.redirectErrorStream(true);
+			Process proceso2 = pb2.start();
+			
+			try (BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(proceso2.getOutputStream()))) {
+				bw.write(linea);
+				bw.newLine();
+				bw.flush();
+			}
+			
+			try(BufferedReader br = new BufferedReader(new InputStreamReader(proceso2.getInputStream()))) {
+				
+				
+			
+			proceso2.waitFor();
+			}
+			
+		} catch(IOException ioe) {
+			System.out.println(ioe.getMessage());
+		}
+		
+		
+		
+		
+		
+	}
+}

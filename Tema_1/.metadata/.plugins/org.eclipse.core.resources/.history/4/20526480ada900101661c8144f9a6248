@@ -1,0 +1,45 @@
+package tarea1;
+
+import java.io.File;
+import java.io.IOException;
+
+public class Lanzador {
+
+    public static void main(String[] args) {
+
+        if (args.length == 0) {
+            System.out.println("Debes indicar al menos un fichero de salida para almacenar los resultados.");
+            return;
+        }
+
+        String clase = "tarea1.ComprobadorCadena";
+        int ejecuciones = 0;
+
+        for (int i = 0; i < args.length; i++) {
+
+            String ficheroSalida = args[i]; // nombre del fichero de salida
+            try {
+                ProcessBuilder pb = new ProcessBuilder("java", "-cp", "bin", clase);
+
+                // Redirigir salida y errores
+                pb.redirectOutput(new File(ficheroSalida));         // salida estándar
+                pb.redirectError(new File("E" + ficheroSalida));    // salida de errores
+
+                // Entrada por consola interactiva
+                pb.inheritIO(); // permite usar la consola para introducir datos
+
+                Process proceso = pb.start();
+                proceso.waitFor();
+
+                ejecuciones++;
+
+            } catch (IOException | InterruptedException e) {
+                System.out.println("Error al ejecutar la parte A: " + e.getMessage());
+            }
+        }
+
+        System.out.println("\nEjecuciones realizadas: " + ejecuciones);
+        System.out.println("Fin de proceso.");
+    }
+}
+

@@ -1,0 +1,60 @@
+package tarea1;
+
+import java.util.Scanner;
+
+public class ComprobadorCadena {
+
+	public static void main(String[] args) {
+
+		
+		
+		Scanner teclado = new Scanner(System.in);
+
+		String nombre;
+		String nombreMayor = "";
+		String nombreMenor = "";
+		int edad = 0, cont = 0;
+		int edadMayor = Integer.MIN_VALUE;
+		int edadMenor = Integer.MAX_VALUE;
+
+		while (teclado.hasNextLine()) {
+		    nombre = teclado.nextLine().trim();
+
+		    if (nombre.equals("*")) break;
+		    if (nombre.isBlank()) continue; // saltar líneas vacías
+
+		    if (!teclado.hasNextLine()) break; // si no hay edad, salir
+		    String lineaEdad = teclado.nextLine().trim();
+		    try {
+		        edad = Integer.parseInt(lineaEdad);
+		        if (edad < 1 || edad > 99) continue; // ignorar edades inválidas
+		    } catch (NumberFormatException e) {
+		        continue; // ignorar líneas no numéricas
+		    }
+
+		    cont++;
+
+		    if (edad > edadMayor) {
+		        edadMayor = edad;
+		        nombreMayor = nombre;
+		    }
+
+		    if (edad < edadMenor) {
+		        edadMenor = edad;
+		        nombreMenor = nombre;
+		    }
+		}
+
+		// Mostrar resultados
+		System.out.println("\n===== RESULTADOS =====");
+		System.out.println("Número de alumnos leídos: " + cont);
+		if (cont > 0) {
+		    System.out.println("Alumno con mayor edad: " + nombreMayor + " (" + edadMayor + " años)");
+		    System.out.println("Alumno con menor edad: " + nombreMenor + " (" + edadMenor + " años)");
+		} else {
+		    System.out.println("No se introdujeron alumnos válidos.");
+		}
+
+		
+	}
+}

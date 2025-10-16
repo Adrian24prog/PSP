@@ -1,0 +1,54 @@
+package repaso2;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Random;
+import java.util.Scanner;
+
+public class CombrobadorNumAleatorio {
+
+	Scanner teclado = new Scanner(System.in);
+	
+	String clase1 = "repaso2.LanzadorNumAleatorio";
+	String clase2 = "repaso2.EscribidorFicheros";
+	File path = new File(".");
+	
+	Random random = new Random();
+	int num = random.nextInt(50) +1;
+	
+	try {
+		ProcessBuilder pb = new ProcessBuilder("java", "-cp", "bin", clase1).directory(path);
+		
+		pb.redirectErrorStream(true);
+		
+		Process proceso = pb.start();
+		
+		try (BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(proceso.getOutputStream()))) {
+			bw.write(num);
+			bw.flush();
+		}
+		
+		String resultado;
+		try (BufferedReader br = new BufferedReader( new InputStreamReader(proceso.getInputStream()))) {
+			resultado = br.readLine();
+		}
+		
+		proceso.waitFor();
+		
+		if("true".equalsIgnoreCase(resultado)) {
+			ProcessBuilder pb2 = new ProcessBuilder("java", "-cp", "bin", clase2, String.valueOf(num)).directory(path);
+			pb2.redirectErrorStream(true);
+			Process proceso2 = pb2.start();
+		
+		
+		} else {
+			System.out.println("El número es menor que 25 por lo que no puede imprimirse en el fichero.");
+		}
+	} catch (IOException ioe) {
+		
+	}
+}

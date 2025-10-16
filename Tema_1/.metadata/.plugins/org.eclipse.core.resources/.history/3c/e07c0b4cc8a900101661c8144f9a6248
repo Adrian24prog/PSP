@@ -1,0 +1,28 @@
+package tarea2;
+
+import java.io.IOException;
+
+public class GeneradorPalabras {
+
+	 public static void main(String[] args) {
+		 
+		 String clase = "tarea2.GeneradorPalabras";
+		 String ficheroSalida = "lenguajeFinal.txt";
+		 
+		 try {
+			 
+		 
+		 
+		 for(int i = 1; i<=10; i++) {
+			 int cantidad = i*10;
+			 
+			 ProcessBuilder pb = new ProcessBuilder("java", "-cp", "bin", clase, String.valueOf(cantidad), ficheroSalida);
+			 pb.redirectErrorStream(true);
+			 Process proceso = pb.start();
+			 proceso.waitFor();
+		 }
+		 }catch(IOException | InterruptedException e) {
+			System.out.println(e.getMessage());
+		 }
+	 }
+}

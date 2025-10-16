@@ -1,0 +1,23 @@
+package ejercicioExamen;
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class LanzadorNumeros {
+
+	public static void main(String[]args) {
+		
+		Scanner teclado = new Scanner(System.in);
+				
+				int num1 = 3, num2 = 7, num3 = 5;
+		
+		ArrayList numeros = new ArrayList();
+		numeros.add(num1);
+		numeros.add(num2);
+		numeros.add(num3);
+		
+		System.out.println(numeros);
+;		
+		
+	}
+}

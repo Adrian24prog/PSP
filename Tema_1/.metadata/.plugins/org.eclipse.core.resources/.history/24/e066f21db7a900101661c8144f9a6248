@@ -1,0 +1,32 @@
+package tarea1;
+
+import java.io.IOException;
+
+public class Lanzador {
+    public static void main(String[] args) {
+        String aleatorios = "tarea1.Aleatorios";
+        String ordenar = "tarea1.OrdenarNumeros";
+
+        try {
+            ProcessBuilder pbAleatorios = new ProcessBuilder("java", "-cp", "bin", aleatorios);
+            ProcessBuilder pbOrdenar = new ProcessBuilder("java", "-cp", "bin", ordenar);
+
+            // Redirigir la salida de aleatorios a la entrada de ordenarNumeros
+            Process procesoAleatorios = pbAleatorios.start();
+            Process procesoOrdenar = pbOrdenar.start();
+
+            // Conectar la salida de aleatorios con la entrada de ordenarNumeros
+            procesoAleatorios.getInputStream().transferTo(procesoOrdenar.getOutputStream());
+            procesoOrdenar.getOutputStream().close(); // cerrar para que ordenarNumeros empiece a leer
+
+            // Mostrar la salida final
+            procesoOrdenar.getInputStream().transferTo(System.out);
+
+            procesoAleatorios.waitFor();
+            procesoOrdenar.waitFor();
+
+        } catch (IOException | InterruptedException e) {
+            System.out.println("Error ejecutando procesos: " + e.getMessage());
+        }
+    }
+}

@@ -1,0 +1,3 @@
+Número de alumnos leídos: 3
+Alumno con mayor edad: LUIS (30 años)
+Alumno con menor edad: ANA (9 años)

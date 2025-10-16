@@ -1,0 +1,34 @@
+package ejercicioExamen;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class LanzadorNumeros {
+
+	public static void main(String[]args) {
+		
+		Scanner teclado = new Scanner(System.in);
+		String clase = "ejercicioExamen.ComprobadorMultiplos5";
+		int num1 = 3, num2 = 7, num3 = 5;
+		
+		ArrayList<Integer> numeros = new ArrayList<>();
+		numeros.add(num1);
+		numeros.add(num2);
+		numeros.add(num3);
+
+		
+		try {
+			ProcessBuilder pb = new ProcessBuilder("java", "-cp", "bin", ArrayList<numeros>, clase);
+			pb.redirectErrorStream(true);
+			Process proceso = pb.start();
+			
+			
+		} catch(IOException ioe) {
+			System.out.println(ioe.getMessage());
+		}
+		
+;		
+		
+	}
+}

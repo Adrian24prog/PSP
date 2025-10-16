@@ -1,0 +1,7 @@
+ANA
+9
+LUIS
+30
+MARTA
+15
+*
